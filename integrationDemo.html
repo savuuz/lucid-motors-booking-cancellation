@@ -1,0 +1,131 @@
+<template>
+    <lightning-card 
+        title="Lucid Motors — Booking Cancellation Portal" 
+        icon-name="utility:cancel_file_request">
+        
+        <div class="slds-p-around_medium">
+
+            <p class="slds-text-body_regular slds-m-bottom_medium">
+                Cancel booking, process customer refund, 
+                and release vehicle back to inventory.
+            </p>
+
+            <!-- Booking ID Input -->
+            <lightning-input
+                type="number"
+                label="Booking ID"
+                placeholder="Enter Booking ID (1-10)"
+                value={bookingId}
+                onchange={handleBookingIdChange}
+                min="1"
+                max="10">
+            </lightning-input>
+
+            <!-- Cancel Button -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="destructive"
+                    label="Cancel Booking & Process Refund"
+                    onclick={handleCancelBooking}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner
+                        alternative-text="Processing..."
+                        size="small">
+                    </lightning-spinner>
+                    <p class="slds-text-color_weak slds-m-top_small">
+                        Calling Payment System and Inventory System...
+                    </p>
+                </div>
+            </template>
+
+            <!-- Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-m-top_medium">
+                    <p style="color:red">{errorMessage}</p>
+                </div>
+            </template>
+
+            <!-- Results -->
+            <template if:true={showResults}>
+
+                <!-- Success Banner -->
+                <div class="slds-m-top_large slds-m-bottom_medium">
+                    <p style="color:green; font-size:16px; font-weight:bold;">
+                        ✅ Booking Successfully Cancelled
+                    </p>
+                </div>
+
+                <!-- Customer Details -->
+                <lightning-card title="👤 Customer Details">
+                    <div class="slds-p-around_small">
+                        <p><strong>Booking ID:</strong> {bookingId}</p>
+                        <p><strong>Customer Name:</strong> {customerName}</p>
+                        <p><strong>Email:</strong> {customerEmail}</p>
+                        <p>
+                            <strong>Booking Status: </strong> 
+                            <span style="color:red">
+                                {bookingStatus}
+                            </span>
+                        </p>
+                        <p>
+                            <strong>Cancelled On:</strong> 
+                            {cancellationTime}
+                        </p>
+                    </div>
+                </lightning-card>
+
+                <!-- Refund Details -->
+                <div class="slds-m-top_medium">
+                    <lightning-card title="💳 Refund Details">
+                        <div class="slds-p-around_small">
+                            <p>
+                                <strong>Refund Status: </strong>
+                                <span style="color:green">
+                                    ✅ {refundStatus}
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Refund Amount:</strong> 
+                                SAR {formattedRefundAmount}
+                            </p>
+                            <p>
+                                <strong>Reference Number:</strong> 
+                                {refundReference}
+                            </p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <!-- Vehicle Inventory -->
+                <div class="slds-m-top_medium">
+                    <lightning-card title="🚗 Vehicle Inventory Update">
+                        <div class="slds-p-around_small">
+                            <p>
+                                <strong>Vehicle Model:</strong> 
+                                {vehicleModel}
+                            </p>
+                            <p>
+                                <strong>VIN:</strong> {vin}
+                            </p>
+                            <p>
+                                <strong>Inventory Status: </strong>
+                                <span style="color:green">
+                                    ✅ {vehicleStatus}
+                                </span>
+                            </p>
+                        </div>
+                    </lightning-card>
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
